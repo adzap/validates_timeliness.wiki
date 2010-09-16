@@ -11,6 +11,8 @@ Then see the config/initializers/validates_timeliness.rb file.
 
 == Parser
 
-The plugin parser is now optional and is turned off by default. To turn it on you need to change the use_plugin_parser option the config initializer called.
+The plugin parser is now optional and is turned off by default. To turn it on you need to change the option in the config.
 
+  # in the setup block
+  config.use_plugin_parser = true
 
