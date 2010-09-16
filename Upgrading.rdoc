@@ -1,4 +1,4 @@
-*Upgrading from 2.x to 3.x*
+= Upgrading from 2.x to 3.x
 
 The plugin has been rewritten for Rails 3 to support the ActiveModel system. This has simplified things greatly. However there are a few changes are they 
 are mainly just in the configuration.
@@ -8,6 +8,8 @@ Before anything make sure you have run the generator for the plugin to output th
     $ rails generate validates_timeliness:install
 
 Then see the config/initializers/validates_timeliness.rb file.
+
+== Parser
 
 The plugin parser is now optional and is turned off by default. To turn it on you need to change the use_plugin_parser option the config initializer called.
 
