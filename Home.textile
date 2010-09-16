@@ -1,1 +1,3 @@
-Welcome to the validates_timeliness wiki!
+For further information about the plugin see one of the pages below.
+
+
