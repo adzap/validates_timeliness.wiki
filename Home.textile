@@ -2,3 +2,4 @@ For further information about the plugin see one of the pages below.
 
 * "Plugin Parser":http://github.com/adzap/validates_timeliness/wiki/Plugin-Parser
 * "Upgrading":http://github.com/adzap/validates_timeliness/wiki/Upgrading
+* "ORM/ODM Support":http://github.com/adzap/validates_timeliness/wiki/ORM-Support
