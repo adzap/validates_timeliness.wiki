@@ -2,7 +2,7 @@
 
 The plugin is built on the ActiveModel validation system. This means it can allow multiple ORMs which support this system to use the plugin. This was not possible in previous versions.
 
-To add full and proper support to an ORM, a couple of method hooks need to be defined.
+To add full and proper support to an ORM, a few class method hooks need to be defined.
 
 == Hooks
 
@@ -16,12 +16,21 @@ In order to properly create this method, it must be done after the ORM has gener
 
 Here is the hook method for ActiveRecord:
 
-  def self.define_attribute_methods
+  def define_attribute_methods
     super
     define_timeliness_methods(true)
   end
 
 The super will allow ActiveRecord to do it's normal method generation and then the plugin creates it methods for each validated attribute. The 'true' value passed to 'define_timeliness_methods' is indicate that the _before_type_cast methods should also be created for each validated attribute. This before_type_cast convention originally added to ActiveRecord, but may exist in other ORMs. 
+
+=== Attribute Type
+
+The type for the attribute needs to be known when the plugin parser is being used. The method will be defined with the type passed to the parse method.
+
+  def timeliness_attribute_type(attr_name)
+    columns_hash[attr_name.to_s].type
+  end
+
 
 === Timezone Handling
 
@@ -29,11 +38,15 @@ ActiveRecord uses the sophisticated timezone handling provided by ActiveSupport.
 
 Here is how the hook works for ActiveRecord:
 
-  def self.timeliness_attribute_timezone_aware?(attr_name)
+  def timeliness_attribute_timezone_aware?(attr_name)
     create_time_zone_conversion_attribute?(attr_name, columns_hash[attr_name])
   end
 
 An attribute name is passed to the plugin method timeliness_attribute_timezone_aware? and you are left to define how to discover the timezone awareness of that attribute as supported by the ORM.
+
+=== Reload
+
+Most ORM/ODMs supports a reload mechanism to flush changing and for a saved record and use the original values. If this is the case then you may need to hook into the reload method to clear the @attributes_cache hash. This is cleared automatically by ActiveRecord.
 
 == Example
 
@@ -43,15 +56,23 @@ Here is the full shim for ActiveRecord. You can see the two required modules for
     include ValidatesTimeliness::HelperMethods
     include ValidatesTimeliness::AttributeMethods
 
-    def self.define_attribute_methods
-      super
-      # Define write method and before_type_cast method
-      define_timeliness_methods(true)
+    class << self
+      def define_attribute_methods
+        super
+        # Define write method and before_type_cast method
+        define_timeliness_methods(true)
+      end
+
+      def timeliness_attribute_timezone_aware?(attr_name)
+        attr_name = attr_name.to_s
+        create_time_zone_conversion_attribute?(attr_name, columns_hash[attr_name])
+      end
+
+      def timeliness_attribute_type(attr_name)
+        columns_hash[attr_name.to_s].type
+      end
     end
 
-    def self.timeliness_attribute_timezone_aware?(attr_name)
-      create_time_zone_conversion_attribute?(attr_name, columns_hash[attr_name])
-    end
   end
 
 == Custom Shims
