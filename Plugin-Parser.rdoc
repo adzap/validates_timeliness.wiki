@@ -1,4 +1,4 @@
-===  Formats
+= ValidatesTimeliness Parser
 
 There are default formats which can be added to easily using the plugins format rules. Also formats can be easily
 removed without hacking the plugin at all.
@@ -7,7 +7,7 @@ Below are the default formats. If you think they are easy to read then you will
 be happy to know that is exactly the format you can use to define your own if
 you want. No complex regular expressions are needed.
 
-==== Time formats
+== Time formats
   hh:nn:ss
   hh-nn-ss
   h:nn
@@ -22,7 +22,7 @@ you want. No complex regular expressions are needed.
 
 NOTE: Any time format without a meridian token (the 'ampm' token) is considered in 24 hour time.
 
-==== Date formats
+== Date formats
   yyyy/mm/dd
   yyyy-mm-dd
   yyyy.mm.dd
@@ -34,7 +34,7 @@ NOTE: Any time format without a meridian token (the 'ampm' token) is considered 
 
 NOTE: To use non-US date formats see US/Euro Formats section
 
-==== Datetime formats
+== Datetime formats
   m/d/yy h:nn:ss   OR  d/m/yy hh:nn:ss
   m/d/yy h:nn      OR  d/m/yy h:nn
   m/d/yy h:nn_ampm OR  d/m/yy h:nn_ampm
@@ -77,7 +77,7 @@ at runtime so add little extra overhead than using regular expressions directly.
 
 To see all defined formats look at the {parser source code}[http://github.com/adzap/validates_timeliness/tree/master/lib/validates_timeliness/parser.rb].
 
-=== US/Euro Formats
+== US/Euro Formats
 
 The perenial problem for non-US developers or applications not primarily for the
 US, is the US date format of m/d/yy. This is ambiguous with the European format
@@ -87,20 +87,20 @@ when it does date interpretation.
 To switch to using the European (or Rest of The World) formats put this in the
 initializer.
 
-  ValidatesTimeliness::Formats.remove_us_formats
+  config.parser.remove_us_formats
 
 Now '01/02/2000' will be parsed as 1st February 2000, instead of 2nd January 2000.
 
-=== Customising Formats
+== Customising Formats
 
 Sometimes you may not want certain formats to be valid. You can remove formats for each type and 
 the parser will then not consider that a valid format. To remove a format stick this in the initializer
 
-  ValidatesTimeliness::Formats.remove_formats(:date, 'm\d\yy')
+  config.parser.remove_formats(:date, 'm\d\yy')
 
 Adding new formats is simple. Again stick this in the initializer file
 
-  ValidatesTimeliness::Formats.add_formats(:time, "d o'clock")
+  config.parser.add_formats(:time, "d o'clock")
 
 Now "10 o'clock" will be a valid value.
 
@@ -115,17 +115,17 @@ with an existing format, will mean your format is ignored. If you need to make
 your new format higher precedence than an existing format, you can include the
 before option like so
 
-  ValidatesTimeliness::Formats.add_formats(:time, 'ss:nn:hh', :before => 'hh:nn:ss')
+  config.parser.add_formats(:time, 'ss:nn:hh', :before => 'hh:nn:ss')
 
 Now a time of '59:30:23' will be interpreted as 11:30:59 pm. This option saves
 you adding a new one and deleting an old one to get it to work.
 
-=== Ambiguous Year
+== Ambiguous Year
 
 When dealing with 2 digit year values, by default a year is interpreted as being
 in the last century when at or above 30. You can customize this however
 
-  ValidatesTimeliness::Formats.ambiguous_year_threshold = 20
+  config.parser.ambiguous_year_threshold = 20
 
 Now you get:
 
