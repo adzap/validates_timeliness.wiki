@@ -1,4 +1,4 @@
-= ValidatesTimeliness Parser
+= Date/Time Parser
 
 There are default formats which can be added to easily using the plugins format rules. Also formats can be easily
 removed without hacking the plugin at all.
