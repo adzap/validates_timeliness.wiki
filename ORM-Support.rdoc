@@ -50,7 +50,7 @@ Most ORM/ODMs supports a reload mechanism to flush changing and for a saved reco
 
 == Example
 
-Here is the full shim for ActiveRecord. You can see the two required modules for inclusion at the top.
+Here is the full shim for ActiveRecord.
 
   module ValidatesTimeliness
     module ORM
