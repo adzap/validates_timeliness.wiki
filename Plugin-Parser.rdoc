@@ -1,11 +1,13 @@
 = Date/Time Parser
 
-There are default formats which can be added to easily using the plugins format rules. Also formats can be easily
+The plugin parser is not enabled by default. You need to change the following config setting:
+
+  config.use_plugin_parser = true
+
+The parser has default formats included which can be easily added using the plugins format rules. Also formats can be easily
 removed without hacking the plugin at all.
 
-Below are the default formats. If you think they are easy to read then you will
-be happy to know that is exactly the format you can use to define your own if
-you want. No complex regular expressions are needed.
+Below are the default formats. If you think they are easy to read then you will be happy to know that is exactly the format you can use to define your own if you want. No complex regular expressions are needed.
 
 == Time formats
   hh:nn:ss
