@@ -16,3 +16,4 @@ The plugin parser is now optional and is turned off by default. To turn it on yo
   # in the setup block
   config.use_plugin_parser = true
 
+For convenience you can use the setup block to configure the parser as well. See the initializer for the examples.
