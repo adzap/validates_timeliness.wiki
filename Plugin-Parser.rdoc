@@ -77,7 +77,7 @@ Here is what each format token means:
 All other characters are considered literal. For the technically minded, these formats are compiled into regular expressions
 at runtime so add little extra overhead than using regular expressions directly.
 
-To see all defined formats look at the {parser source code}[http://github.com/adzap/validates_timeliness/tree/master/lib/validates_timeliness/parser.rb].
+To see all defined formats look at the {parser source code}[http://github.com/adzap/timeliness/tree/master/lib/timeliness/formats.rb].
 
 == US/Euro Formats
 
