@@ -20,6 +20,10 @@ For convenience you can use the setup block to configure the parser as well. See
 
 The parser has now been extracted from this plugin and made into it's own gem called timeliness[http://github.com/adzap/validates_timeliness]. You can use it for your own parsing needs apart from the plugin. Why? Well, check out the readme and see the benefits.
 
+== Error messages for :between option
+
+The between error message has been removed in favour of using the :on_or_before or :on_or_after message, depending on whether the upper or lower bound fails validation. This change makes the plugin behave similar to the validates_length_of method, which uses the :too_long and :too_short error messages. The main reason for the change is that using a range in the error message just makes it too long and difficult read.
+
 == RSpec Matcher
 
 The RSpec matcher has been removed. That method of spec the validation is just broken. You only end up copying and pasting the spec to model. You need to think about the values which should be allowed and the boundaries conditions. The matcher was only just checking you had added the validation at all. There other ways to do that. Besides the matcher code was crap.
