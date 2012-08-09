@@ -19,9 +19,14 @@ when it does date interpretation.
 To switch to using the European (or Rest of The World) formats put this in the
 initializer.
 
-  config.parser.remove_us_formats
+  config.parser.use_euro_formats
 
 Now '01/02/2000' will be parsed as 1st February 2000, instead of 2nd January 2000.
+
+To switch back or to make it explicit, you can set it to US formats
+
+  config.parser.use_us_formats
+
 
 == Customising Formats
 
