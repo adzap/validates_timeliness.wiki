@@ -8,7 +8,7 @@ To add full and proper support to an ORM, a few class method hooks need to be de
 
 === Attribute Method Generation
 
-The first hook is a for the attribute method generation performed by the ORM. To properly validate a date/time attribute, it's raw value must be known. This is because an attribute value of nil may result from parsing an invalid value or the attribute is just nil. The plugin needs to be able to tell the difference so that it can add an error when invalid value has been parsed, but not when it is legitimately nil.
+The first hook is a for the attribute method generation performed by the ORM. To properly validate a date/time attribute, its raw value must be known. This is because an attribute value of nil may result from parsing an invalid value or the attribute is just nil. The plugin needs to be able to tell the difference so that it can add an error when invalid value has been parsed, but not when it is legitimately nil.
 
 ActiveRecord, and perhaps other ORMs, does not store the raw value for timezone enabled attributes e.g. datetimes. To get around this, the plugin creates a write method for each validated attribute which stores the raw value and then calls super. In previous ActiveRecord versions this process was more complex because you could not just call super to resume the normal write method behaviour for the attribute.
 
