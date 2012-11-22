@@ -21,7 +21,7 @@ Here is the hook method for ActiveRecord:
     define_timeliness_methods(true)
   end
 
-The super will allow ActiveRecord to do it's normal method generation and then the plugin creates it methods for each validated attribute. The 'true' value passed to 'define_timeliness_methods' is indicate that the _before_type_cast methods should also be created for each validated attribute. This before_type_cast convention originally added to ActiveRecord, but may exist in other ORMs. 
+The super will allow ActiveRecord to do its normal method generation and then the plugin creates it methods for each validated attribute. The 'true' value passed to 'define_timeliness_methods' is indicate that the _before_type_cast methods should also be created for each validated attribute. This before_type_cast convention originally added to ActiveRecord, but may exist in other ORMs. 
 
 === Attribute Type
 
